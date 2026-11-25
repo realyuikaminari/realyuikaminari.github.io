@@ -102,6 +102,40 @@ const GAMES = [
       },
     ],
   },
+  {
+    id: "sakura-walk",
+    title: "Sakura Walk",
+    type: "game",
+    platform: "Windows 11 (PC)",
+    version: "1.0.0",
+    versionText: "Tech demo v1.0.0",
+    size: "about 65 MB",
+    description:
+      "A short PSX-style horror game test with a boss fight. It's not a long game: I made it as a tech demo to see if this retro PS1 look was buildable with Grok Bot.",
+    thumbnail: "assets/thumb-sakura-walk.webp",
+    download:
+      "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/sakura_walk_tech_demo/Sakura.Walk.1.0.0.exe",
+    downloadLabel: "Download tech demo",
+    note:
+      "Portable .exe — no install needed. Windows SmartScreen may show “Windows protected your PC” because it’s from an indie developer. Click More info, then Run anyway.",
+    badge: "Tech demo",
+    comingSoon: false,
+    aiAssisted: true,
+    screenshots: [
+      {
+        src: "assets/screens/sakura_1_torii.webp",
+        caption: "Cherry-blossom path to the torii",
+      },
+      {
+        src: "assets/screens/sakura_2_campfire.webp",
+        caption: "A priest by the campfire at night",
+      },
+      {
+        src: "assets/screens/sakura_3_shrine.webp",
+        caption: "The shrine maiden sees you off",
+      },
+    ],
+  },
 ];
 
 // Older browsers / no-module setup: also hang it on window.
