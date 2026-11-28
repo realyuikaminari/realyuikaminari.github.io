@@ -103,6 +103,39 @@ const GAMES = [
     ],
   },
   {
+    id: "fomx-gang-most-wanted",
+    title: "Fomx Gang Most Wanted",
+    type: "game",
+    platform: "Windows 11 (PC)",
+    version: "1.0.0",
+    size: "about 73 MB",
+    description:
+      "The sequel to Fomx Gang Rides Again: a retro first-person western shooter. Ride with the Fomx Gang through San Isidro del Mar, hop aboard a moving train, and chase down a prison wagon and its marshal escort, with Fox-Fire and Kitsune Rage on your side.",
+    thumbnail: "assets/thumb-fomx-most-wanted.webp",
+    download:
+      "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.0-portable.exe",
+    downloadLabel: "Download for Windows",
+    note:
+      "Portable .exe — no install needed. Windows SmartScreen may show “Windows protected your PC” because it’s from an indie developer. Click More info, then Run anyway.",
+    badge: "New",
+    comingSoon: false,
+    aiAssisted: true,
+    screenshots: [
+      {
+        src: "assets/screens/mw_1_town.webp",
+        caption: "Shootout in San Isidro del Mar",
+      },
+      {
+        src: "assets/screens/mw_2_train.webp",
+        caption: "Catching the caboose",
+      },
+      {
+        src: "assets/screens/mw_3_wagon.webp",
+        caption: "Chasing the prison wagon",
+      },
+    ],
+  },
+  {
     id: "sakura-walk",
     title: "Sakura Walk",
     type: "game",
