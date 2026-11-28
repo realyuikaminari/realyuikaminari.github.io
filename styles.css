@@ -1135,7 +1135,8 @@ body.lightbox-open { overflow: hidden; }
   padding: 0;
 }
 
-.car-figure img {
+.car-figure img,
+.drift-loop {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -1143,6 +1144,12 @@ body.lightbox-open { overflow: hidden; }
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center 60%;
+  background: #07090f;
+}
+
+.drift-loop {
+  border: 0;
+  border-radius: 0;
 }
 
 .car-figure figcaption {

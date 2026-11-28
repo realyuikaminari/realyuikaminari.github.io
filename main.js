@@ -315,4 +315,18 @@
   } else {
     header?.classList.add("is-stuck");
   }
+
+  const driftLoop = document.querySelector(".drift-loop");
+  if (driftLoop && window.matchMedia) {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncLoop = () => {
+      if (motion.matches) {
+        driftLoop.pause();
+      } else {
+        driftLoop.play().catch(() => {});
+      }
+    };
+    syncLoop();
+    motion.addEventListener?.("change", syncLoop);
+  }
 })();
