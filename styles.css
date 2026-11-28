@@ -541,9 +541,9 @@ a:hover { color: var(--white); }
 }
 
 .game-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .card {
@@ -551,36 +551,116 @@ a:hover { color: var(--white); }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
   box-shadow: var(--shadow);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card:hover {
-  transform: translateY(-4px);
+.card:hover,
+.card.is-open {
   border-color: var(--line-strong);
-  box-shadow: 0 20px 50px rgba(31, 79, 216, 0.16), var(--shadow);
+  box-shadow: 0 16px 40px rgba(31, 79, 216, 0.14), var(--shadow);
 }
 
-.card.has-shots {
-  grid-column: 1 / -1;
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.card-thumb {
+  flex: none;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--charcoal);
+  border: 1px solid var(--line);
+}
+
+.card-thumb-img,
+.card-thumb .card-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-summary {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-row .card-title {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-row .card-meta { margin-top: 0.28rem; }
+
+.pill-row {
+  position: static;
+  flex: none;
+}
+
+.card-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--blue);
+  background: rgba(31, 79, 216, 0.16);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.card-toggle:hover,
+.card-toggle:focus-visible {
+  background: var(--blue);
+  border-color: var(--blue-lit);
+}
+
+.card-toggle::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.25s ease;
+}
+
+.card.is-open .card-toggle::after {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+.card-panel {
   display: grid;
-  grid-template-columns: minmax(240px, 420px) minmax(0, 1fr);
-  grid-template-areas:
-    "media body"
-    "shots shots";
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
 }
 
-.card.has-shots:hover { transform: none; }
+.card.is-open .card-panel { grid-template-rows: 1fr; }
 
-.card.has-shots .card-media {
-  grid-area: media;
-  align-self: start;
+.card-panel-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
-.card.has-shots .card-body { grid-area: body; }
-.card.has-shots .shots { grid-area: shots; }
+.card-detail {
+  display: grid;
+  grid-template-columns: minmax(220px, 380px) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
 
 .card-media {
   position: relative;
@@ -1457,7 +1537,6 @@ body.lightbox-open { overflow: hidden; }
     max-height: 58vh;
   }
 
-  .game-grid,
   .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .garage-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1511,13 +1590,10 @@ body.lightbox-open { overflow: hidden; }
   .game-grid,
   .link-grid { grid-template-columns: 1fr; }
 
-  .card.has-shots {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "media"
-      "body"
-      "shots";
-  }
+  .card-row { flex-wrap: wrap; }
+  .card-summary { flex: 1 1 12rem; }
+  .card-toggle { margin-left: auto; }
+  .card-detail { grid-template-columns: 1fr; }
 
   .shots-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 

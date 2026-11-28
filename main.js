@@ -67,29 +67,93 @@
         </section>`
       : "";
 
+    const panelId = `details-${item.id}`;
+    const thumb = item.thumbnail
+      ? `<img class="card-thumb-img" src="${escapeHtml(item.thumbnail)}" alt="" width="160" height="90">`
+      : `<span class="card-fallback" aria-hidden="true"></span>`;
+
     return `
-      <article class="card${shots.length ? " has-shots" : ""}" data-type="${escapeHtml(item.type)}" data-id="${escapeHtml(item.id)}">
-        <div class="card-media">
-          ${media}
-          <span class="pill pill-type">${escapeHtml(typeLabel)}</span>
-          ${status ? `<span class="pill pill-soon"${statusTitle}>${escapeHtml(status)}</span>` : ""}
+      <article class="card${shots.length ? " has-shots" : ""}" id="${escapeHtml(item.id)}" data-type="${escapeHtml(item.type)}" data-id="${escapeHtml(item.id)}">
+        <div class="card-row">
+          <div class="card-thumb">${thumb}</div>
+          <div class="card-summary">
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <p class="card-meta">
+              <span>${escapeHtml(typeLabel)}</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>${escapeHtml(item.platform)}</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>${escapeHtml(versionText)}</span>
+            </p>
+          </div>
+          ${status ? `<span class="pill pill-row"${statusTitle}>${escapeHtml(status)}</span>` : ""}
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="${escapeHtml(panelId)}">
+            <span class="card-toggle-label">Show more</span>
+          </button>
         </div>
-        <div class="card-body">
-          <h3 class="card-title">${escapeHtml(item.title)}</h3>
-          ${aiTag}
-          <p class="card-meta">
-            <span>${escapeHtml(item.platform)}</span>
-            <span class="dot" aria-hidden="true"></span>
-            <span>${escapeHtml(versionText)}</span>
-            ${size}
-          </p>
-          <p class="card-desc">${escapeHtml(item.description)}</p>
-          ${note}
-          <div class="card-actions">${buttons.join("")}</div>
+        <div class="card-panel" id="${escapeHtml(panelId)}" hidden inert>
+          <div class="card-panel-inner">
+            <div class="card-detail">
+              <div class="card-media">
+                ${media}
+                <span class="pill pill-type">${escapeHtml(typeLabel)}</span>
+                ${status ? `<span class="pill pill-soon"${statusTitle}>${escapeHtml(status)}</span>` : ""}
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                ${aiTag}
+                <p class="card-meta">
+                  <span>${escapeHtml(item.platform)}</span>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>${escapeHtml(versionText)}</span>
+                  ${size}
+                </p>
+                <p class="card-desc">${escapeHtml(item.description)}</p>
+                ${note}
+                <div class="card-actions">${buttons.join("")}</div>
+              </div>
+            </div>
+            ${shotsHtml}
+          </div>
         </div>
-        ${shotsHtml}
       </article>
     `;
+  };
+
+  const setOpen = (card, open) => {
+    const panel = card.querySelector(".card-panel");
+    const button = card.querySelector(".card-toggle");
+    const label = button?.querySelector(".card-toggle-label");
+    if (!panel || !button) return;
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    if (label) label.textContent = open ? "Show less" : "Show more";
+    if (open) {
+      panel.hidden = false;
+      panel.inert = false;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => card.classList.add("is-open"));
+      });
+      return;
+    }
+    card.classList.remove("is-open");
+    const finish = (event) => {
+      if (event && event.target !== panel) return;
+      if (card.classList.contains("is-open")) return;
+      panel.hidden = true;
+      panel.inert = true;
+      panel.removeEventListener("transitionend", finish);
+    };
+    panel.addEventListener("transitionend", finish);
+    window.setTimeout(finish, 420);
+  };
+
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!id || !grid) return;
+    const card = grid.querySelector(`[data-id="${CSS.escape(id)}"]`);
+    if (!card) return;
+    setOpen(card, true);
+    card.scrollIntoView({ block: "start" });
   };
 
   const render = (filter = "all") => {
@@ -104,6 +168,7 @@
       return;
     }
     grid.innerHTML = visible.map(cardTemplate).join("");
+    openFromHash();
   };
 
   filters.forEach((btn) => {
@@ -180,12 +245,20 @@
   };
 
   grid?.addEventListener("click", (event) => {
+    const toggle = event.target.closest(".card-toggle");
+    if (toggle && grid.contains(toggle)) {
+      const card = toggle.closest(".card");
+      if (card) setOpen(card, toggle.getAttribute("aria-expanded") !== "true");
+      return;
+    }
     const button = event.target.closest(".shot");
     if (!button || !grid.contains(button)) return;
     const card = button.closest(".card");
     returnFocus = button;
     openLightbox(card?.dataset.id, Number(button.dataset.shotIndex) || 0);
   });
+
+  window.addEventListener("hashchange", openFromHash);
 
   lightbox.addEventListener("click", (event) => {
     if (event.target.closest("[data-lightbox-close]")) {
