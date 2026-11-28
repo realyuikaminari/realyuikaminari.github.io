@@ -1,9 +1,9 @@
 {
   "id": "fomx-gang-most-wanted",
   "title": "Fomx Gang Most Wanted",
-  "version": "1.0.5",
-  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.5-portable.exe",
-  "notes": "Hidden updater (no console window) and simpler names: the game title is just FOMX Gang Most Wanted and the version number.",
+  "version": "1.0.6",
+  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.6-portable.exe",
+  "notes": "Fixes the update failing with a permission (EPERM) error when saving the download. If the in-game update fails on 1.0.4 or 1.0.5, download 1.0.6 from the Garage and replace your old exe; saves are kept.",
   "releasedAt": "2026-11-28",
-  "sha256": "304aab5d483017e146090a01e344f197e633b80bd37a97c7173fce4f266dd1db"
+  "sha256": "0cdee77187b22abdcdc32932273533fea322d2c950bc7673f0ff78836bc57eae"
 }
