@@ -1,9 +1,9 @@
 {
   "id": "fomx-gang-most-wanted",
   "title": "Fomx Gang Most Wanted",
-  "version": "1.0.6",
-  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.6-portable.exe",
-  "notes": "Fixes the update failing with a permission (EPERM) error when saving the download. If the in-game update fails on 1.0.4 or 1.0.5, download 1.0.6 from the Garage and replace your old exe; saves are kept.",
+  "version": "1.0.8",
+  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMX.Gang.Most.Wanted.1.0.8.exe",
+  "notes": "Saves now live in your Windows AppData folder; old saves move over automatically. Level 5: The Stagecoach Trap. Gang allies fight beside you. Switch rifle and six-shooter in every level. Updated character models.",
   "releasedAt": "2026-11-28",
-  "sha256": "0cdee77187b22abdcdc32932273533fea322d2c950bc7673f0ff78836bc57eae"
+  "sha256": "7206ac408b9f8d3d4ebeff2b41f428c1e528d819cc409180e4591e4c008e4069"
 }

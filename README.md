@@ -33,7 +33,7 @@ Then open http://localhost:8080
 
 Set `comingSoon: true` and `download: null` to show a disabled **Coming soon** button instead of a download link. The grid on the homepage is rendered from this array, so you do not need to edit the card markup in `index.html`.
 
-GitHub Pages caches static files for about 10 minutes (`Cache-Control: max-age=600`). `index.html` loads `games.js?v=29`, `main.js?v=29`, and `styles.css?v=29`. The night-run script tag is commented out, so `drift.js` stays in the repo but does not load. `404.html` loads `styles.css?v=16`. Bump that `v` number whenever `games.js` or the styles change so browsers fetch the new file instead of the cached one.
+GitHub Pages caches static files for about 10 minutes (`Cache-Control: max-age=600`). `index.html` loads `games.js?v=30`, `main.js?v=30`, and `styles.css?v=30`. The night-run script tag is commented out, so `drift.js` stays in the repo but does not load. `404.html` loads `styles.css?v=16`. Bump that `v` number whenever `games.js` or the styles change so browsers fetch the new file instead of the cached one.
 
 ## Host the download files
 
