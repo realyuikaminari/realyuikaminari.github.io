@@ -1,0 +1,18 @@
+{
+  "fomx-gang-most-wanted": {
+    "version": "1.0.4",
+    "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.4-portable.exe"
+  },
+  "fomx-gang": {
+    "version": "1.12.0",
+    "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/fomx-gang/FomxGangRidesAgain-1.12.0-portable.exe"
+  },
+  "sakura-walk": {
+    "version": "1.0.0",
+    "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/sakura_walk_tech_demo/Sakura.Walk.1.0.0.exe"
+  },
+  "mecha-savior": {
+    "version": "0.6.0",
+    "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/mecha_savior_demo_2/Mecha.Savior.0.6.0.exe"
+  }
+}
