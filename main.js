@@ -317,16 +317,48 @@
   }
 
   const driftLoop = document.querySelector(".drift-loop");
-  if (driftLoop && window.matchMedia) {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncLoop = () => {
-      if (motion.matches) {
-        driftLoop.pause();
-      } else {
-        driftLoop.play().catch(() => {});
-      }
+  if (driftLoop) {
+    driftLoop.muted = true;
+    driftLoop.defaultMuted = true;
+    let userPaused = false;
+    let gestureArmed = false;
+
+    const armGesture = () => {
+      if (gestureArmed || userPaused) return;
+      gestureArmed = true;
+      const once = () => {
+        gestureArmed = false;
+        document.removeEventListener("pointerdown", once, true);
+        document.removeEventListener("keydown", once, true);
+        document.removeEventListener("touchstart", once, true);
+        tryPlay();
+      };
+      document.addEventListener("pointerdown", once, true);
+      document.addEventListener("keydown", once, true);
+      document.addEventListener("touchstart", once, true);
     };
-    syncLoop();
-    motion.addEventListener?.("change", syncLoop);
+
+    const tryPlay = () => {
+      if (userPaused) return;
+      driftLoop.muted = true;
+      const pending = driftLoop.play();
+      if (pending && typeof pending.catch === "function") pending.catch(() => armGesture());
+    };
+
+    tryPlay();
+    driftLoop.addEventListener("loadeddata", tryPlay);
+    driftLoop.addEventListener("canplay", tryPlay);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") tryPlay();
+    });
+    driftLoop.addEventListener("click", () => {
+      if (driftLoop.paused) {
+        userPaused = false;
+        tryPlay();
+      } else {
+        userPaused = true;
+        driftLoop.pause();
+      }
+    });
   }
 })();

@@ -1150,6 +1150,7 @@ body.lightbox-open { overflow: hidden; }
 .drift-loop {
   border: 0;
   border-radius: 0;
+  cursor: pointer;
 }
 
 .car-figure figcaption {
