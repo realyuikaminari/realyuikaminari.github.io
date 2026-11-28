@@ -1,9 +1,9 @@
 {
   "id": "fomx-gang-most-wanted",
   "title": "Fomx Gang Most Wanted",
-  "version": "1.0.4",
-  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.4-portable.exe",
-  "notes": "Latest build of Fomx Gang Most Wanted.",
+  "version": "1.0.5",
+  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.5-portable.exe",
+  "notes": "Hidden updater (no console window) and simpler names: the game title is just FOMX Gang Most Wanted and the version number.",
   "releasedAt": "2026-11-28",
-  "sha256": "eec2b9f3a1d753c470ceb96232fd033f7f87bba3fecedbb21a9bca8291520508"
+  "sha256": "304aab5d483017e146090a01e344f197e633b80bd37a97c7173fce4f266dd1db"
 }

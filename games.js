@@ -107,13 +107,13 @@ const GAMES = [
     title: "Fomx Gang Most Wanted",
     type: "game",
     platform: "Windows 11 (PC)",
-    version: "1.0.4",
+    version: "1.0.5",
     size: "about 73 MB",
     description:
       "The sequel to Fomx Gang Rides Again: a retro first-person western shooter. Ride with the Fomx Gang through San Isidro del Mar, hop aboard a moving train, and chase down a prison wagon and its marshal escort, with Fox-Fire and Kitsune Rage on your side.",
     thumbnail: "assets/thumb-fomx-most-wanted.webp",
     download:
-      "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.4-portable.exe",
+      "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.0.5-portable.exe",
     downloadLabel: "Download for Windows",
     note:
       "Portable .exe — no install needed. Windows SmartScreen may show “Windows protected your PC” because it’s from an indie developer. Click More info, then Run anyway.",
