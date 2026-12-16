@@ -1,9 +1,9 @@
 {
   "id": "fomx-gang-most-wanted",
   "title": "Fomx Gang Most Wanted",
-  "version": "1.0.8",
-  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMX.Gang.Most.Wanted.1.0.8.exe",
-  "notes": "Saves now live in your Windows AppData folder; old saves move over automatically. Level 5: The Stagecoach Trap. Gang allies fight beside you. Switch rifle and six-shooter in every level. Updated character models.",
-  "releasedAt": "2026-11-28",
-  "sha256": "7206ac408b9f8d3d4ebeff2b41f428c1e528d819cc409180e4591e4c008e4069"
+  "version": "1.1.0",
+  "url": "https://github.com/realyuikaminari/realyuikaminari.github.io/releases/download/FomxGangMostWanted/FOMXGangMostWanted-1.1.0-portable.exe",
+  "notes": "New Level 6: The Paloma Limited, and Level 7: Ride for the Sabine (Part Two at the swamp hideout). Full Level 7 voice acting. Quest markers above targets. Fixes for Eights, the saloon, hit detection and cutscene voice timing.",
+  "releasedAt": "2026-12-15",
+  "sha256": "23cd6470fb865baa15803c7e876b5b28a5b2d526ce9fc64a8851c044ae0f5307"
 }
