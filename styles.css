@@ -533,6 +533,10 @@ a:hover { color: var(--white); }
 
 /* -------------------------- downloads -------------------------- */
 
+.itch-actions {
+  margin: 0;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;

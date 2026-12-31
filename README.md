@@ -1,6 +1,6 @@
 # Yui Kaminari's Garage
 
-A static download hub for indie games and apps, themed around the original character Yui Kaminari. Plain HTML, CSS, and vanilla JavaScript — no build step, ready for [GitHub Pages](https://pages.github.com/).
+The Garage site for Yui Kaminari. Games are published on [itch.io](https://yui-kaminari.itch.io/). This repo is the static site only: plain HTML, CSS, and vanilla JavaScript, ready for [GitHub Pages](https://pages.github.com/).
 
 ## Preview locally
 
@@ -12,39 +12,11 @@ python3 -m http.server 8080
 
 Then open http://localhost:8080
 
-## Add a game or app
+GitHub Pages caches static files for about 10 minutes (`Cache-Control: max-age=600`). `index.html` loads `main.js?v=32` and `styles.css?v=32`. The night-run script tag is commented out, so `drift.js` stays in the repo but does not load. `404.html` loads `styles.css?v=16`. Bump that `v` number whenever the scripts or styles change so browsers fetch the new file instead of the cached one.
 
-1. Drop a thumbnail into `assets/`. A 16:9 WebP or JPEG under about 400 KB looks best.
-2. Open `games.js` and append an object to the `GAMES` array:
+## Game updates
 
-```js
-{
-  id: "my-new-game",          // unique, stable slug
-  title: "My New Game",
-  type: "game",               // "game" or "app"
-  platform: "Windows / macOS",
-  version: "1.0.0",
-  description: "A short pitch, one or two sentences.",
-  thumbnail: "assets/thumb-my-new-game.webp",
-  download: "https://your-name.itch.io/my-new-game", // or a Release URL
-  comingSoon: false,
-}
-```
-
-Set `comingSoon: true` and `download: null` to show a disabled **Coming soon** button instead of a download link. The grid on the homepage is rendered from this array, so you do not need to edit the card markup in `index.html`.
-
-GitHub Pages caches static files for about 10 minutes (`Cache-Control: max-age=600`). `index.html` loads `games.js?v=31`, `main.js?v=31`, and `styles.css?v=31`. The night-run script tag is commented out, so `drift.js` stays in the repo but does not load. `404.html` loads `styles.css?v=16`. Bump that `v` number whenever `games.js` or the styles change so browsers fetch the new file instead of the cached one.
-
-## Host the download files
-
-GitHub Pages is for the *website* (HTML, CSS, JS, images). It has a **100 MB file-size limit** per file and is a poor place for game installers or large zips.
-
-Host the actual builds on:
-
-- [itch.io](https://itch.io/) — good default for indie games, with a download page you can link from `download`
-- [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) — attach installers to a tagged release, then paste the asset or release URL into `download`
-
-Keep `download` pointed at that external URL. Do not commit large binaries into this repo.
+The site no longer lists or hosts game downloads. Already-installed builds still read `updates/*.json` and `updates/index.json` at launch, so those manifests stay in the repo and should not be removed. New releases go to [itch.io](https://yui-kaminari.itch.io/).
 
 ## Publish on GitHub Pages
 
